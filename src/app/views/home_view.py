@@ -1,0 +1,37 @@
+import flet as ft
+
+class HomeView:
+    def __init__(self, page: ft.Page):
+        self.page = page
+        
+    def build(self):
+        self.page.controls.clear()
+        
+        self.page.drawer = ft.NavigationDrawer(
+            controls= [
+                ft.Container(height= 50),
+                ft.NavigationDrawerDestination(icon= ft.Icons.DASHBOARD, label="Dashboard"),
+                ft.NavigationDrawerDestination(icon= ft.Icons.INVENTORY, label="Produtos"),
+                ft.NavigationDrawerDestination(icon= ft.Icons.LOCAL_SHIPPING, label="Fornecedores"), 
+                ft.NavigationDrawerDestination(icon= ft.Icons.STORAGE, label="Estoque"),
+                ft.NavigationDrawerDestination(icon= ft.Icons.LOGOUT, label="Sair"),        
+            ]
+        )
+        
+        self.page.appbar = ft.AppBar(
+            title= ft.Text("Sistema de Gestão de Estoque", size=24, weight= "bold"),
+            leading= ft.IconButton(ft.Icons.MENU, on_click= self.handle_show_drawer)
+        )
+        
+        self.page.add(
+            ft.SafeArea(
+                content= ft.Column([
+                        ft.Text("Sistema de Gestão de Estoque", size= 32, weight= "bold", color= ft.Colors.AMBER_600)
+                    ])
+            )
+        )
+        
+        self.page.update()
+    
+    async def handle_show_drawer(self):
+        await self.page.show_drawer()

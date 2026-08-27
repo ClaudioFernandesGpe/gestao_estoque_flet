@@ -1,9 +1,15 @@
 import flet as ft
+from ..models.database import get_connection
+from passlib.hash import pbkdf2_sha256
+from app.views.home_view import HomeView
 
 class LoginView:
     def __init__(self, page: ft.Page):
         self.page = page
-        self.page.vertical_alignment = ft.MainAxisAlignment.CENTER
+        self.username= ft.TextField(label= "Usuário")
+        self.password= ft.TextField(label= "Senha", password= True, can_reveal_password= True)
+        
+        self.page.vertical_alignment = ft.MainAxisAlignment.START
         self.page.horizontal_alignment= ft.CrossAxisAlignment.CENTER
 
     def build(self):
@@ -12,9 +18,11 @@ class LoginView:
         self.page.controls.append(
             ft.Column([
                         ft.Text("Login", size= 24, weight= "bold"),
-                        ft.TextField(label= "Usuário"),
-                        ft.TextField(label= "Senha", password= True, can_reveal_password= True),
-                        ft.Button(content= "Login")
+                        self.username,
+                        self.password,
+                        ft.Button("Login", on_click=self._handle_login),
+                        ft.Button("Cadastrar", on_click=self._handle_register
+                        ),
                         ],
                         expand= True,
                         alignment= ft.MainAxisAlignment.CENTER,
@@ -23,3 +31,53 @@ class LoginView:
                     )           
         
         self.page.update()
+    
+    def _handle_login(self, e):
+        user= self.username.value.strip()
+        passw= self.password.value.strip()
+        
+        if not user or not passw:
+            print("Preencha todos os campos!")
+            return
+        
+        with get_connection() as conn:
+            cursor = conn.cursor()
+            cursor.execute("SELECT password FROM users WHERE username = ?", (user,))
+            result= cursor.fetchone()
+            
+            if result and pbkdf2_sha256.verify(passw, result[0]):
+                print("Login realizado com sucesso!")
+                
+                self.username.value = ""
+                self.password.value = ""
+                self.page.update() 
+                
+                home_view = HomeView(self.page)
+                home_view.build()
+            else:
+                print("Usuário ou senha incorretos!")
+            
+    def _handle_register(self, e): 
+        user= self.username.value.strip()
+        passw= self.password.value.strip()
+        
+        if not user or not passw:
+            print("Preencha todos os campos!")
+            return
+        
+        hashed_password = pbkdf2_sha256.hash(passw)
+        
+        try:
+            with get_connection() as conn:
+                conn.execute("INSERT INTO users (username, password) VALUES (?, ?)", (user, hashed_password))
+                conn.commit()
+                
+                print("Dados cadastrados com sucesso!")
+                
+                self.username.value = ""
+                self.password.value = ""
+                self.page.update()  # Atualiza a interface para refletir a mudança
+        except Exception as ex: 
+            print("Erro ao cadastrar.", ex)
+            
+        
