@@ -8,6 +8,7 @@ class HomeView:
         self.page.controls.clear()
         
         self.page.drawer = ft.NavigationDrawer(
+            on_change= self._navigate,
             controls= [
                 ft.Container(height= 50),
                 ft.NavigationDrawerDestination(icon= ft.Icons.DASHBOARD, label="Dashboard"),
@@ -35,3 +36,22 @@ class HomeView:
     
     async def handle_show_drawer(self):
         await self.page.show_drawer()
+        
+    async def _navigate(self, e: None):
+        from app.views.product_view import ProductsView
+        self.page.controls.clear()
+        index = self.page.drawer.selected_index
+        
+        if  index == 0:
+            ...
+        elif index == 1:
+            product_view = ProductsView(self.page)
+            product_view.build()
+        elif index == 2:
+            ...
+        elif index == 3:
+            ...
+        elif index == 4:
+            self.page.window.destroy()
+            
+        await self.page.close_drawer()

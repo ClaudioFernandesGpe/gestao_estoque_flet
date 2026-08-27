@@ -1,10 +1,10 @@
 import flet as ft
 from app.views.auth_view import LoginView
-from app.models.database import create_table_login
+from app.models.database import init_database
 
 
 def main(page: ft.Page):
-    create_table_login()
+    init_database()
     
     page.title= "Sistema de Gestão de Estoque"
     page.bgcolor= ft.Colors.BLUE_GREY_900

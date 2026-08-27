@@ -52,6 +52,7 @@ class LoginView:
                 self.password.value = ""
                 self.page.update() 
                 
+                # Abrir a tela principal
                 home_view = HomeView(self.page)
                 home_view.build()
             else:
