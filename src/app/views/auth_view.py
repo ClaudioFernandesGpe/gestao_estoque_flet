@@ -6,8 +6,10 @@ from app.views.home_view import HomeView
 class LoginView:
     def __init__(self, page: ft.Page):
         self.page = page
-        self.username= ft.TextField(label= "Usuário", border=ft.InputBorder.UNDERLINE, filled=True, bgcolor=ft.Colors.GREY_800, color=ft.Colors.LIGHT_GREEN_800, border_color= ft.Colors.LIGHT_GREEN_800, cursor_color= ft.Colors.LIGHT_GREEN_800)
-        self.password= ft.TextField(label= "Senha", password= True, can_reveal_password= True, border=ft.InputBorder.UNDERLINE, filled=True, bgcolor=ft.Colors.GREY_800, color=ft.Colors.LIGHT_GREEN_800, border_color= ft.Colors.LIGHT_GREEN_800, cursor_color= ft.Colors.LIGHT_GREEN_800)
+        
+        self.username= ft.TextField(label= "Usuário", prefix_icon= ft.Icons.PERSON, border=ft.InputBorder.UNDERLINE, filled=True, bgcolor=ft.Colors.GREY_800, color=ft.Colors.LIGHT_GREEN_800, border_color= ft.Colors.LIGHT_GREEN_800, cursor_color= ft.Colors.LIGHT_GREEN_800, width= 350)
+        
+        self.password= ft.TextField(label= "Senha", prefix_icon= ft.Icons.LOCK, password= True, can_reveal_password= True, border=ft.InputBorder.UNDERLINE, filled=True, bgcolor=ft.Colors.GREY_800, color=ft.Colors.LIGHT_GREEN_800, border_color= ft.Colors.LIGHT_GREEN_800, cursor_color= ft.Colors.LIGHT_GREEN_800, width= 350)
         
         self.page.vertical_alignment = ft.MainAxisAlignment.START
         self.page.horizontal_alignment= ft.CrossAxisAlignment.CENTER
@@ -25,8 +27,8 @@ class LoginView:
                     ft.Container(height= 10),
                     ft.Row(
                         controls= [ 
-                            ft.Button("Login", bgcolor=ft.Colors.SURFACE, elevation=12, on_click=self._handle_login), 
-                            ft.OutlinedButton("Cadastrar",  on_click=self._handle_register
+                            ft.Button("Login", bgcolor=ft.Colors.SURFACE, elevation=12, width= 125, on_click=self._handle_login), 
+                            ft.OutlinedButton("Cadastrar", width=125,  on_click=self._handle_register
                             )
                         ] , 
                             alignment=ft.MainAxisAlignment.CENTER,
@@ -54,7 +56,7 @@ class LoginView:
             result= cursor.fetchone()
             
             if result and pbkdf2_sha256.verify(passw, result[0]):
-                print("Login realizado com sucesso!")
+                self.page.show_dialog(ft.SnackBar(ft.Text("Login efetuado com sucesso!", color= ft.Colors.GREEN_800, weight= ft.FontWeight.W_600), duration= 2000, bgcolor= ft.Colors.GREEN_200))
                 
                 self.username.value = ""
                 self.password.value = ""
@@ -64,7 +66,7 @@ class LoginView:
                 home_view = HomeView(self.page)
                 home_view.build()
             else:
-                print("Usuário ou senha incorretos!")
+                self.page.page.show_dialog(ft.SnackBar(ft.Text("Usuário ou senha incorretos!", color= ft.Colors.RED_800, weight=ft.FontWeight.W_600), duration= 2000, bgcolor= ft.Colors.RED_200))
             
     def _handle_register(self, e): 
         user= self.username.value.strip()
@@ -81,10 +83,10 @@ class LoginView:
                 conn.execute("INSERT INTO users (username, password) VALUES (?, ?)", (user, hashed_password))
                 conn.commit()
                 
-                print("Dados cadastrados com sucesso!")
+                self.page.show_dialog(ft.SnackBar(ft.Text("Usuário cadastrado com sucesso!", color= ft.Colors.GREEN_800, weight= ft.FontWeight.W_600), duration= 2000, bgcolor= ft.Colors.GREEN_200))
                 
                 self.username.value = ""
                 self.password.value = ""
                 self.page.update()  # Atualiza a interface para refletir a mudança
         except Exception as ex: 
-            print("Erro ao cadastrar.", ex)
+            self.page.show_dialog(ft.SnackBar(ft.Text(f"Erro ao cadastrar! {ex}", color=ft.Colors.RED_800, weight= ft.FontWeight.W_600), duration= 2000, bgcolor= ft.Colors.RED_200))

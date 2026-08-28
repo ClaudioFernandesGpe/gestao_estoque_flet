@@ -9,6 +9,7 @@ def main(page: ft.Page):
     page.title= "Sistema de Gestão de Estoque"
     page.bgcolor= ft.Colors.GREY_900
     page.dark_theme = ft.Theme(color_scheme_seed=ft.Colors.LIGHT_GREEN)
+    page.window.maximized = True
     login_view = LoginView(page)
     login_view.build()
     

@@ -24,7 +24,7 @@ def init_database():
         # Tabela de produtos
         cursor.execute(
             """
-            CREATE TABLE IF NOT EXISTS products (
+            CREATE TABLE IF NOT EXISTS suppliers (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 name TEXT NOT NULL,
                 price REAL NOT NULL,

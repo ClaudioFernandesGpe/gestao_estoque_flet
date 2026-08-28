@@ -11,7 +11,7 @@ class HomeView:
             on_change= self._navigate,
             controls= [
                 ft.Container(height= 50),
-                ft.NavigationDrawerDestination(icon= ft.Icons.DASHBOARD, label="Dashboard"),
+                ft.NavigationDrawerDestination(icon= ft.Icons.DASHBOARD, label="Dashboard", ),
                 ft.NavigationDrawerDestination(icon= ft.Icons.INVENTORY, label="Produtos"),
                 ft.NavigationDrawerDestination(icon= ft.Icons.LOCAL_SHIPPING, label="Fornecedores"), 
                 ft.NavigationDrawerDestination(icon= ft.Icons.STORAGE, label="Estoque"),
@@ -41,14 +41,14 @@ class HomeView:
         await self.page.show_drawer()
         
     async def _navigate(self, e: None):
-        from app.views.product_view import ProductsView
+        from app.views.product_view import suppliersView
         self.page.controls.clear()
         index = self.page.drawer.selected_index
         
         if  index == 0:
             ...
         elif index == 1:
-            product_view = ProductsView(self.page)
+            product_view = suppliersView(self.page)
             product_view.build()
         elif index == 2:
             ...
