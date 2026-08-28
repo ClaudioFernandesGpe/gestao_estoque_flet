@@ -6,8 +6,8 @@ from app.views.home_view import HomeView
 class LoginView:
     def __init__(self, page: ft.Page):
         self.page = page
-        self.username= ft.TextField(label= "Usuário")
-        self.password= ft.TextField(label= "Senha", password= True, can_reveal_password= True)
+        self.username= ft.TextField(label= "Usuário", border=ft.InputBorder.UNDERLINE, filled=True, bgcolor=ft.Colors.GREY_800, color=ft.Colors.LIGHT_GREEN_800, border_color= ft.Colors.LIGHT_GREEN_800, cursor_color= ft.Colors.LIGHT_GREEN_800)
+        self.password= ft.TextField(label= "Senha", password= True, can_reveal_password= True, border=ft.InputBorder.UNDERLINE, filled=True, bgcolor=ft.Colors.GREY_800, color=ft.Colors.LIGHT_GREEN_800, border_color= ft.Colors.LIGHT_GREEN_800, cursor_color= ft.Colors.LIGHT_GREEN_800)
         
         self.page.vertical_alignment = ft.MainAxisAlignment.START
         self.page.horizontal_alignment= ft.CrossAxisAlignment.CENTER
@@ -16,20 +16,28 @@ class LoginView:
         self.page.controls.clear()
         
         self.page.controls.append(
-            ft.Column([
-                        ft.Text("Login", size= 24, weight= "bold"),
-                        self.username,
-                        self.password,
-                        ft.Button("Login", on_click=self._handle_login),
-                        ft.Button("Cadastrar", on_click=self._handle_register
-                        ),
-                        ],
-                        expand= True,
-                        alignment= ft.MainAxisAlignment.CENTER,
-                        horizontal_alignment= ft.CrossAxisAlignment.CENTER,
-                        )
-                    )           
-        
+            ft.Column(
+                
+                controls= [
+                    ft.Text("Login", size= 24, weight= "bold"),
+                    self.username,
+                    self.password, 
+                    ft.Container(height= 10),
+                    ft.Row(
+                        controls= [ 
+                            ft.Button("Login", bgcolor=ft.Colors.SURFACE, elevation=12, on_click=self._handle_login), 
+                            ft.OutlinedButton("Cadastrar",  on_click=self._handle_register
+                            )
+                        ] , 
+                            alignment=ft.MainAxisAlignment.CENTER,
+                            spacing= 20
+                    )
+                ],
+                expand= True,
+                alignment= ft.MainAxisAlignment.CENTER,
+                horizontal_alignment= ft.CrossAxisAlignment.CENTER
+            )    
+        )
         self.page.update()
     
     def _handle_login(self, e):
@@ -80,5 +88,3 @@ class LoginView:
                 self.page.update()  # Atualiza a interface para refletir a mudança
         except Exception as ex: 
             print("Erro ao cadastrar.", ex)
-            
-        

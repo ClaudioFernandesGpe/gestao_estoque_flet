@@ -15,19 +15,22 @@ class HomeView:
                 ft.NavigationDrawerDestination(icon= ft.Icons.INVENTORY, label="Produtos"),
                 ft.NavigationDrawerDestination(icon= ft.Icons.LOCAL_SHIPPING, label="Fornecedores"), 
                 ft.NavigationDrawerDestination(icon= ft.Icons.STORAGE, label="Estoque"),
-                ft.NavigationDrawerDestination(icon= ft.Icons.LOGOUT, label="Sair"),        
-            ]
+                ft.NavigationDrawerDestination(icon= ft.Icons.LOGOUT, label="Sair do Sistema"),        
+            ],
+            bgcolor= ft.Colors.BLACK_54
         )
         
         self.page.appbar = ft.AppBar(
             title= ft.Text("Sistema de Gestão de Estoque", size=24, weight= "bold"),
-            leading= ft.IconButton(ft.Icons.MENU, on_click= self.handle_show_drawer)
+            leading= ft.IconButton(ft.Icons.MENU, on_click= self.handle_show_drawer),
+            bgcolor= ft.Colors.BLACK_54,
+            color= ft.Colors.LIGHT_GREEN_800
         )
         
         self.page.add(
             ft.SafeArea(
                 content= ft.Column([
-                        ft.Text("Sistema de Gestão de Estoque", size= 32, weight= "bold", color= ft.Colors.AMBER_600)
+                        ft.Text("Sistema de Gestão de Estoque", size= 32, weight= "bold", color= ft.Colors.LIGHT_GREEN_800)
                     ])
             )
         )
@@ -52,6 +55,6 @@ class HomeView:
         elif index == 3:
             ...
         elif index == 4:
-            self.page.window.destroy()
+            await self.page.window.destroy()
             
         await self.page.close_drawer()
