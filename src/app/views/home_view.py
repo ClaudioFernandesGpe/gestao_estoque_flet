@@ -41,17 +41,19 @@ class HomeView:
         await self.page.show_drawer()
         
     async def _navigate(self, e: None):
-        from app.views.product_view import suppliersView
+        from app.views.product_view import ProductsView
+        from app.views.suppliers_view import SuppliersView
         self.page.controls.clear()
         index = self.page.drawer.selected_index
         
         if  index == 0:
             ...
         elif index == 1:
-            product_view = suppliersView(self.page)
+            product_view = ProductsView(self.page)
             product_view.build()
         elif index == 2:
-            ...
+            supplier_view = SuppliersView(self.page)
+            supplier_view.build()
         elif index == 3:
             ...
         elif index == 4:

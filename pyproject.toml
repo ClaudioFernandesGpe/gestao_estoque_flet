@@ -28,7 +28,7 @@ testpaths = ["tests"]
 [tool.flet]
 desktop_flavor = "light"    # Change to "full" to use flet-audio and flet-video
 org = "com.mycompany"
-product = "gestao-estoque-flet"
+supplier = "gestao-estoque-flet"
 company = "Flet"
 copyright = "Copyright (C) 2023-2026 by Flet"
 

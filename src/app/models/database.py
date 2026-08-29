@@ -24,13 +24,25 @@ def init_database():
         # Tabela de produtos
         cursor.execute(
             """
-            CREATE TABLE IF NOT EXISTS suppliers (
+            CREATE TABLE IF NOT EXISTS products (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 name TEXT NOT NULL,
                 price REAL NOT NULL,
                 quantity INTEGER NOT NULL
             )
             """  
+        )
+        
+        # Tabela de fornecedores
+        cursor.execute(
+            """
+            CREATE TABLE IF NOT EXISTS suppliers (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                name TEXT NOT NULL,
+                email TEXT NOT NULL,
+                phone TEXT NOT NULL
+            )
+            """
         )
         
         conn.commit()

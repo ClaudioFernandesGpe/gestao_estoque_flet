@@ -2,7 +2,7 @@ import flet as ft
 from ..models.database import get_connection
 from app.views.home_view import HomeView
 
-class suppliersView:
+class ProductsView:
     def __init__(self, page: ft.Page):
         self.page = page
         
@@ -15,7 +15,7 @@ class suppliersView:
         self.page.vertical_alignment = ft.MainAxisAlignment.START
         self.page.horizontal_alignment= ft.CrossAxisAlignment.CENTER
         
-        self.suppliers_table= ft.DataTable(
+        self.products_table= ft.DataTable(
             columns= [
                 ft.DataColumn(ft.Text("Produto")),
                 ft.DataColumn(ft.Text("Preço")),
@@ -62,7 +62,7 @@ class suppliersView:
                             ft.Container(
                                 content= ft.Column(
                                     controls= [
-                                        self.suppliers_table
+                                        self.products_table
                                     ],
                                     scroll= ft.ScrollMode.AUTO,
                                 ),
@@ -74,7 +74,7 @@ class suppliersView:
         )
         
         
-        self._load_suppliers()
+        self._load_products()
         
         self.page.update()
         
@@ -95,34 +95,34 @@ class suppliersView:
             cursor = conn.cursor()
             
             cursor.execute(
-                    "INSERT INTO suppliers(name, price, quantity) VALUES (?, ?, ?)", (name, price, quantity))
+                    "INSERT INTO products(name, price, quantity) VALUES (?, ?, ?)", (name, price, quantity))
             conn.commit()
             
             self.product_name.value= ""
             self.product_price.value= ""
             self.product_quantity.value= ""
             
-            self._load_suppliers()
+            self._load_products()
             
             self.page.update()
 
             self.page.show_dialog(ft.SnackBar(ft.Text("Produto cadastrado com sucesso!", color= ft.Colors.GREEN_800, weight=ft.FontWeight.W_600), duration= 4000, bgcolor= ft.Colors.GREEN_200))
             
-    def get_suppliers_list(self):
+    def get_products_list(self):
         conn = get_connection()
         cursor = conn.cursor()
-        cursor.execute("SELECT name, price, quantity FROM suppliers")
+        cursor.execute("SELECT name, price, quantity FROM products")
         results = cursor.fetchall()
         conn.close()
         return results
     
-    def _load_suppliers(self):
-        suppliers= self.get_suppliers_list()
+    def _load_products(self):
+        products= self.get_products_list()
         
-        self.suppliers_table.rows.clear()
+        self.products_table.rows.clear()
         
-        for name, price, quantity in suppliers:
-            self.suppliers_table.rows.append(
+        for name, price, quantity in products:
+            self.products_table.rows.append(
                 ft.DataRow(
                     cells= [
                         ft.DataCell(ft.Text(name)),
