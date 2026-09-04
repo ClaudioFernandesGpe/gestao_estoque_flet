@@ -53,7 +53,13 @@ class ProductsView:
                             ft.Row(
                                 alignment= ft.CrossAxisAlignment.CENTER,
                                 controls= [
-                                    ft.Button("Cadastrar Produto", bgcolor=ft.Colors.SURFACE, elevation= 12, on_click= self._register_product) 
+                                ft.FilledButton(
+                                        content= "Cadastrar Produto",
+                                        bgcolor= ft.Colors.LIGHT_GREEN_800,
+                                        color= ft.Colors.WHITE,
+                                        elevation= 8,
+                                        on_click= self._register_product                      
+                                    ),                                    
                                 ]),
                             ft.Divider(height= 4, color= "transparent"),
                             

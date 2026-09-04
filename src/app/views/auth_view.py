@@ -27,7 +27,15 @@ class LoginView:
                     ft.Container(height= 10),
                     ft.Row(
                         controls= [ 
-                            ft.Button("Login", bgcolor=ft.Colors.SURFACE, elevation=12, width= 125, on_click=self._handle_login), 
+                            ft.FilledButton(
+                                    content= "Login",
+                                    bgcolor= ft.Colors.LIGHT_GREEN_800,
+                                    color= ft.Colors.WHITE,
+                                    width= 125,
+                                    elevation= 8,
+                                    on_click= self._handle_login                    
+                                ),                                
+                            # ft.Button("Login", bgcolor=ft.Colors.SURFACE, elevation=12, width= 125, on_click=self._handle_login), 
                             ft.OutlinedButton("Cadastrar", width=125,  on_click=self._handle_register
                             )
                         ] , 
